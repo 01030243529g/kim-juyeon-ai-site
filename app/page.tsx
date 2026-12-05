@@ -51,6 +51,25 @@ const career = [
 const books = [
   {
     no: "01",
+    title: <>권오진의<br />경영스토리</>,
+    titleText: "권오진의 경영스토리",
+    desc: "43년 현장 경험을 하루 1분 만화와 실천 포인트로 풀어낸 공동저서",
+    image: "https://file.bookk.co.kr/books/20261203/6b0f4d9a4829e32622791b8d/thumbnails/1796277581020.jpg",
+    paperUrl: "https://bookk.co.kr/bookStore/6b0f4dd540b6198d847e421a",
+    ebookUrl: "https://bookk.co.kr/bookStore/6b0c452b3e0ced6504dee059",
+    badge: "신간 · 종이책 · 전자책",
+  },
+  {
+    no: "02",
+    title: <>AI 자동화<br />맡기고, 확인하고,<br />승인한다.</>,
+    titleText: "AI 자동화 맡기고, 확인하고, 승인한다.",
+    desc: "여섯 현장 강사가 직접 연구한 AI 에이전트 업무 자동화 실전서",
+    image: "https://file.bookk.co.kr/books/20261201/6b0db0553e0ced6504ea7ea6/thumbnails/1796103213565.jpg",
+    ebookUrl: "https://bookk.co.kr/bookStore/6b0db45110be4a1e2fba1d78",
+    badge: "신간 · 전자책",
+  },
+  {
+    no: "03",
     title: <>와니의<br />상상주머니</>,
     titleText: "와니의 상상주머니",
     desc: "호기심 많은 와니와 동물 친구들의 유쾌하고 따뜻한 창작동화",
@@ -60,7 +79,7 @@ const books = [
     badge: "전자책 · 종이책 출간",
   },
   {
-    no: "02",
+    no: "04",
     title: <>시작, 그 떨리는<br />설레임에 대하여</>,
     titleText: "시작, 그 떨리는 설레임에 대하여",
     desc: "새로운 시작을 응원하는 시화집",
@@ -69,7 +88,7 @@ const books = [
     ebookUrl: "https://www.yes24.com/product/goods/193181467",
   },
   {
-    no: "03",
+    no: "05",
     title: <>기억속으로</>,
     titleText: "기억속으로",
     desc: "치매 어르신과 가족을 위한 시화집",
@@ -78,7 +97,7 @@ const books = [
     ebookUrl: "https://www.yes24.com/product/goods/191480588",
   },
   {
-    no: "04",
+    no: "06",
     title: <>엄마만<br />미필이야!</>,
     titleText: "엄마만 미필이야!",
     desc: "엄마의 시선으로 담아낸 특별한 기록",
@@ -87,7 +106,7 @@ const books = [
     ebookUrl: "https://www.yes24.com/product/goods/177253699",
   },
   {
-    no: "05",
+    no: "07",
     title: <>얘랑<br />살아봤더니…</>,
     titleText: "얘랑 살아봤더니…",
     desc: "삶에서 길어 올린 진솔한 이야기",
@@ -96,7 +115,7 @@ const books = [
     ebookUrl: "https://www.yes24.com/product/goods/172794746",
   },
   {
-    no: "06",
+    no: "08",
     title: <>애쓴 마음으로<br />충분해</>,
     titleText: "애쓴 마음으로 충분해",
     desc: "마음을 다독이는 따뜻한 기록",
@@ -146,7 +165,7 @@ export default function Home() {
           <div className="proofs" aria-label="주요 성과">
             <span><b />300명 온라인 특강</span>
             <span><b />공공·복지·교육기관 출강</span>
-            <span><b />저서 11권</span>
+            <span><b />저서 13권</span>
           </div>
         </div>
 
@@ -245,7 +264,7 @@ export default function Home() {
         <div className="section-heading centered light">
           <p className="section-kicker">BOOKS &amp; STORIES</p>
           <h2>삶을 기록하고,<br />따뜻한 콘텐츠로 전합니다</h2>
-          <p>전자책과 종이책으로 총 11권을 출간했습니다. 글쓰기는 김주연 강사의 AI 교육을 사람의 이야기와 연결하는 특별한 힘입니다.</p>
+          <p>전자책과 종이책으로 총 13권을 출간했습니다. 글쓰기는 김주연 강사의 AI 교육을 사람의 이야기와 연결하는 특별한 힘입니다.</p>
         </div>
         <div className="book-grid">
           {books.map((book) => (
