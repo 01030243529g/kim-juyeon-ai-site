@@ -176,7 +176,7 @@ export default function Home() {
           <div className="proofs" aria-label="주요 성과">
             <span><b />300명 온라인 특강</span>
             <span><b />공공·복지·교육기관 출강</span>
-            <span><b />저서 14권</span>
+            <span><b />저서 18권</span>
           </div>
         </div>
 
@@ -275,7 +275,7 @@ export default function Home() {
         <div className="section-heading centered light">
           <p className="section-kicker">BOOKS &amp; STORIES</p>
           <h2>삶을 기록하고,<br />따뜻한 콘텐츠로 전합니다</h2>
-          <p>전자책과 종이책으로 총 14권을 출간했습니다. 글쓰기는 김주연 강사의 AI 교육을 사람의 이야기와 연결하는 특별한 힘입니다.</p>
+          <p>전자책과 종이책으로 총 18권을 출간했습니다. 글쓰기는 김주연 강사의 AI 교육을 사람의 이야기와 연결하는 특별한 힘입니다.</p>
         </div>
         <div className="book-grid">
           {books.map((book) => (
