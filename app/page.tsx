@@ -3,6 +3,7 @@ import { allColumns } from "../lib/columns";
 const navigation = [
   ["소개", "#about"],
   ["강의분야", "#programs"],
+  ["체험 놀이터", "#playground"],
   ["주요경력", "#career"],
   ["저서", "#books"],
   ["교육 칼럼", "#columns"],
@@ -33,6 +34,41 @@ const programs = [
     title: "AI와 함께 작가 되기",
     text: "생각을 글로 꺼내고 이미지와 디자인을 더해 나만의 시화집과 전자책을 완성하는 과정",
     tags: ["글쓰기", "시화집", "전자책"],
+  },
+];
+
+const playgroundGames = [
+  {
+    title: "3초만 버텨!",
+    category: "인지훈련 게임",
+    description: "블록을 쌓아 3초 동안 무너지지 않게 버티며 구성력과 주의집중을 훈련합니다.",
+    skills: "구성력 · 주의집중 · 시공간 지각",
+    href: "/games/hold-3-seconds/",
+    image: "/games/hold-3-seconds/hero_bg.jpg",
+  },
+  {
+    title: "삼국지 영웅 카드 맞추기",
+    category: "카드 · 기억력 게임",
+    description: "여덟 영웅의 카드 맞추기와 이야기 캠페인을 즐기는 삼국지 테마 게임입니다.",
+    skills: "기억력 · 관찰력 · 이야기 탐색",
+    href: "/games/three-kingdoms-match/",
+    image: "/games/three-kingdoms-match/liubei.jpg",
+  },
+  {
+    title: "삼국지 적벽 화공 슈팅",
+    category: "역사 테마 슈팅",
+    description: "208년 장강의 밤과 적벽 화공을 소재로 구성한 세로형 슈팅 게임입니다.",
+    skills: "순발력 · 집중력 · 손눈 협응",
+    href: "/games/redcliff-fire-shooter/",
+    image: "/games/redcliff-fire-shooter/bg_river.jpg",
+  },
+  {
+    title: "은하수 공군 슈팅",
+    category: "우주 테마 슈팅",
+    description: "별빛 항로를 지나 외계 모선에 도전하는 세로형 우주 슈팅 게임입니다.",
+    skills: "순발력 · 집중력 · 도전",
+    href: "/games/galaxy-airforce-shooter/",
+    image: "/games/galaxy-airforce-shooter/bg_space.jpg",
   },
 ];
 
@@ -230,6 +266,35 @@ export default function Home() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="playground section-pad" id="playground">
+        <div className="section-heading split-heading light">
+          <div>
+            <p className="section-kicker">AI EXPERIENCE PLAYGROUND</p>
+            <h2>AI 체험 놀이터<br /><span>게임 포트폴리오</span></h2>
+          </div>
+          <p>AI와 함께 기획하고 완성한 네 가지 웹게임입니다. 설치 없이 휴대폰과 컴퓨터에서 바로 체험해보세요.</p>
+        </div>
+        <div className="playground-grid">
+          {playgroundGames.map((game) => (
+            <article className="game-card" key={game.href}>
+              <a href={game.href} target="_blank" rel="noopener noreferrer" aria-label={`${game.title} 게임 시작하기`}>
+                <div className="game-preview">
+                  <img src={game.image} alt="" />
+                  <span>{game.category}</span>
+                </div>
+                <div className="game-copy">
+                  <h3>{game.title}</h3>
+                  <p>{game.description}</p>
+                  <small>{game.skills}</small>
+                  <strong>게임 시작하기</strong>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className="playground-note">※ 사운드는 브라우저 정책에 따라 게임 화면을 처음 누른 뒤 재생됩니다.</p>
       </section>
 
       <section className="method-section">

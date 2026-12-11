@@ -112,6 +112,27 @@ h1 > span { display: block; white-space: nowrap; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
 .tags span { padding: 8px 13px; border-radius: 999px; background: #eee5d7; color: #675c4c; font-size: 12px; }
 
+.playground { background: linear-gradient(145deg, #0e2142 0%, var(--navy) 62%, #243d69 100%); color: white; }
+.playground .split-heading { align-items: end; }
+.playground .section-heading h2 span { color: #dfc48c; }
+.playground .section-heading > p { color: rgba(255,255,255,.7); }
+.playground-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.game-card { overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 24px; background: rgba(255,255,255,.06); box-shadow: 0 22px 52px rgba(3,12,30,.22); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+.game-card:hover, .game-card:focus-within { transform: translateY(-6px); border-color: rgba(218,178,102,.75); background: rgba(255,255,255,.09); }
+.game-card > a { height: 100%; display: grid; grid-template-columns: minmax(170px, 42%) 1fr; }
+.game-card > a:focus-visible { outline: 3px solid #dfc48c; outline-offset: -3px; }
+.game-preview { position: relative; min-height: 260px; overflow: hidden; background: #09152b; }
+.game-preview::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(4,12,28,.56)); pointer-events: none; }
+.game-preview img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .35s ease; }
+.game-card:hover .game-preview img { transform: scale(1.04); }
+.game-preview span { position: absolute; z-index: 1; left: 18px; bottom: 18px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; background: rgba(12,28,57,.8); color: #f0d59d; font-size: 12px; font-weight: 700; backdrop-filter: blur(8px); }
+.game-copy { padding: 30px; display: flex; flex-direction: column; align-items: flex-start; }
+.game-copy h3 { margin: 0 0 14px; font-family: "MaruBuri", "Noto Serif KR", serif; font-size: 25px; line-height: 1.4; font-weight: 600; word-break: keep-all; }
+.game-copy p { margin: 0; color: rgba(255,255,255,.7); font-size: 15px; line-height: 1.75; word-break: keep-all; }
+.game-copy small { margin-top: 18px; color: #dfc48c; font-size: 12px; line-height: 1.6; }
+.game-copy strong { margin-top: auto; padding-top: 26px; color: white; font-size: 14px; border-bottom: 1px solid #dfc48c; }
+.playground-note { margin: 24px 0 0; color: rgba(255,255,255,.55); font-size: 13px; text-align: right; }
+
 .method-section { padding: 120px max(44px, calc((100% - 1180px)/2)); display: grid; grid-template-columns: .85fr 1.15fr; gap: 110px; background: var(--navy); color: white; }
 .method-copy h2 { margin: 0; font-family: "MaruBuri", "Noto Serif KR", serif; font-size: clamp(38px, 3.15vw, 48px); line-height: 1.4; letter-spacing: -.04em; font-weight: 600; }
 .method-copy h2 > span { display: block; white-space: nowrap; }
@@ -189,6 +210,8 @@ footer > p { grid-column: 1 / -1; margin: 6px 0 0; color: #999187; font-size: 11
   .hero-copy { padding-right: 28px; }
   h1 { font-size: clamp(38px, 4.1vw, 44px); }
   .method-section { gap: 60px; }
+  .game-card > a { grid-template-columns: 1fr; }
+  .game-preview { min-height: 220px; max-height: 280px; }
   .method-copy h2 { font-size: 40px; }
   .proofs { margin-top: 38px; }
   .proofs span { padding: 0 13px; }
@@ -220,6 +243,11 @@ footer > p { grid-column: 1 / -1; margin: 6px 0 0; color: #999187; font-size: 11
   .split-heading, .method-section, .contact-card { grid-template-columns: 1fr; gap: 34px; }
   .split-heading { margin-bottom: 42px; }
   .program-grid { grid-template-columns: 1fr; }
+  .playground-grid { grid-template-columns: 1fr; }
+  .game-card > a { grid-template-columns: 1fr; }
+  .game-preview { min-height: 230px; }
+  .game-copy { padding: 26px; }
+  .playground-note { text-align: left; line-height: 1.65; }
   .program-card { min-height: 0; padding: 30px; }
   .method-copy h2, .contact-card h2 { font-size: 34px; }
   .method-copy h2 > span { white-space: normal; }
