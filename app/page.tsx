@@ -187,10 +187,13 @@ export default function Home() {
         </a>
         <nav>
           {navigation.map(([label, href]) => (
-            <a key={href} href={href}>{label}</a>
+            <a className={href === "#playground" ? "nav-playground" : undefined} key={href} href={href}>{label}</a>
           ))}
         </nav>
-        <a className="header-contact" href="#contact">강의 문의</a>
+        <div className="header-quick-links">
+          <a className="header-playground" href="#playground"><span>NEW</span> 게임 놀이터</a>
+          <a className="header-contact" href="#contact">강의 문의</a>
+        </div>
       </header>
 
       <section className="hero" id="top">
@@ -209,6 +212,12 @@ export default function Home() {
             <a className="button primary" href="#contact">강의 의뢰하기</a>
             <a className="button secondary" href="#programs">강의 분야 보기</a>
           </div>
+          <a className="hero-playground-link" href="#playground">
+            <span>NEW</span>
+            <strong>AI 체험 놀이터</strong>
+            <em>웹게임 4종 바로 해보기</em>
+            <b aria-hidden="true">→</b>
+          </a>
           <div className="proofs" aria-label="주요 성과">
             <span><b />300명 온라인 특강</span>
             <span><b />공공·복지·교육기관 출강</span>
