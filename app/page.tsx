@@ -3,10 +3,10 @@ import { allColumns } from "../lib/columns";
 const navigation = [
   ["소개", "#about"],
   ["강의분야", "#programs"],
-  ["체험 놀이터", "#playground"],
   ["주요경력", "#career"],
   ["저서", "#books"],
   ["교육 칼럼", "#columns"],
+  ["콘텐츠 체험", "#portfolio"],
   ["문의", "#contact"],
 ];
 
@@ -187,11 +187,11 @@ export default function Home() {
         </a>
         <nav>
           {navigation.map(([label, href]) => (
-            <a className={href === "#playground" ? "nav-playground" : undefined} key={href} href={href}>{label}</a>
+            <a className={href === "#portfolio" ? "nav-playground" : undefined} key={href} href={href}>{label}</a>
           ))}
         </nav>
         <div className="header-quick-links">
-          <a className="header-playground" href="#playground"><span>NEW</span> 게임 놀이터</a>
+          <a className="header-playground" href="#portfolio"><span>NEW</span> 콘텐츠 체험</a>
           <a className="header-contact" href="#contact">강의 문의</a>
         </div>
       </header>
@@ -212,10 +212,10 @@ export default function Home() {
             <a className="button primary" href="#contact">강의 의뢰하기</a>
             <a className="button secondary" href="#programs">강의 분야 보기</a>
           </div>
-          <a className="hero-playground-link" href="#playground">
+          <a className="hero-playground-link" href="#portfolio">
             <span>NEW</span>
-            <strong>AI 체험 놀이터</strong>
-            <em>웹게임 4종 바로 해보기</em>
+            <strong>AI 콘텐츠 체험하기</strong>
+            <em>직접 만든 웹게임 4종</em>
             <b aria-hidden="true">→</b>
           </a>
           <div className="proofs" aria-label="주요 성과">
@@ -275,35 +275,6 @@ export default function Home() {
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="playground section-pad" id="playground">
-        <div className="section-heading split-heading light">
-          <div>
-            <p className="section-kicker">AI EXPERIENCE PLAYGROUND</p>
-            <h2>AI 체험 놀이터<br /><span>게임 포트폴리오</span></h2>
-          </div>
-          <p>AI와 함께 기획하고 완성한 네 가지 웹게임입니다. 설치 없이 휴대폰과 컴퓨터에서 바로 체험해보세요.</p>
-        </div>
-        <div className="playground-grid">
-          {playgroundGames.map((game) => (
-            <article className="game-card" key={game.href}>
-              <a href={game.href} target="_blank" rel="noopener noreferrer" aria-label={`${game.title} 게임 시작하기`}>
-                <div className="game-preview">
-                  <img src={game.image} alt="" />
-                  <span>{game.category}</span>
-                </div>
-                <div className="game-copy">
-                  <h3>{game.title}</h3>
-                  <p>{game.description}</p>
-                  <small>{game.skills}</small>
-                  <strong>게임 시작하기</strong>
-                </div>
-              </a>
-            </article>
-          ))}
-        </div>
-        <p className="playground-note">※ 사운드는 브라우저 정책에 따라 게임 화면을 처음 누른 뒤 재생됩니다.</p>
       </section>
 
       <section className="method-section">
@@ -393,6 +364,35 @@ export default function Home() {
           <div><p className="section-kicker">QUALIFICATIONS</p><h2>전문 자격과<br />교육 역량</h2></div>
           <div className="qualification-list">{qualifications.map((item) => <span key={item}>{item}</span>)}</div>
         </div>
+      </section>
+
+      <section className="playground section-pad" id="portfolio">
+        <div className="section-heading split-heading light">
+          <div>
+            <p className="section-kicker">AI CONTENT PORTFOLIO</p>
+            <h2>직접 만든 AI 콘텐츠를<br /><span>체험해보세요</span></h2>
+          </div>
+          <p>강의에서 설명하는 AI 활용을 실제 결과물로 보여드립니다. AI와 함께 기획하고 완성한 네 가지 웹게임을 설치 없이 휴대폰과 컴퓨터에서 직접 체험해보세요.</p>
+        </div>
+        <div className="playground-grid">
+          {playgroundGames.map((game) => (
+            <article className="game-card" key={game.href}>
+              <a href={game.href} target="_blank" rel="noopener noreferrer" aria-label={`${game.title} 게임 체험하기`}>
+                <div className="game-preview">
+                  <img src={game.image} alt="" />
+                  <span>{game.category}</span>
+                </div>
+                <div className="game-copy">
+                  <h3>{game.title}</h3>
+                  <p>{game.description}</p>
+                  <small>{game.skills}</small>
+                  <strong>게임 체험하기</strong>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className="playground-note">※ 사운드는 브라우저 정책에 따라 게임 화면을 처음 누른 뒤 재생됩니다.</p>
       </section>
 
       <section className="contact section-pad" id="contact">
