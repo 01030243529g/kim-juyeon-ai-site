@@ -1,5 +1,8 @@
 import { allColumns } from "../lib/columns";
 
+const DIGITAL_LIBRARY_URL = "https://01030243529g.github.io/";
+const DIGITAL_LIBRARY_LABEL = "📚 디지털 서재 · 도서 퀴즈";
+
 const navigation = [
   ["소개", "#about"],
   ["강의분야", "#programs"],
@@ -189,8 +192,10 @@ export default function Home() {
           {navigation.map(([label, href]) => (
             <a className={href === "#portfolio" ? "nav-playground" : undefined} key={href} href={href}>{label}</a>
           ))}
+          <a className="nav-library" href={DIGITAL_LIBRARY_URL} target="_blank" rel="noopener">{DIGITAL_LIBRARY_LABEL}</a>
         </nav>
         <div className="header-quick-links">
+          <a className="header-library" href={DIGITAL_LIBRARY_URL} target="_blank" rel="noopener">{DIGITAL_LIBRARY_LABEL}</a>
           <a className="header-playground" href="#portfolio"><span>NEW</span> 콘텐츠 체험</a>
           <a className="header-contact" href="#contact">강의 문의</a>
         </div>
@@ -321,6 +326,10 @@ export default function Home() {
           <p className="section-kicker">BOOKS &amp; STORIES</p>
           <h2>삶을 기록하고,<br />따뜻한 콘텐츠로 전합니다</h2>
           <p>전자책과 종이책으로 총 18권을 출간했습니다. 글쓰기는 김주연 강사의 AI 교육을 사람의 이야기와 연결하는 특별한 힘입니다.</p>
+        </div>
+        <div className="digital-library-callout">
+          <p>출간 도서 9권을 카드뉴스 · 인포그래픽 · 플래시카드 · 랜덤 퀴즈로 먼저 만나 보세요.</p>
+          <a href={DIGITAL_LIBRARY_URL} target="_blank" rel="noopener">{DIGITAL_LIBRARY_LABEL}</a>
         </div>
         <div className="book-grid">
           {books.map((book) => (
