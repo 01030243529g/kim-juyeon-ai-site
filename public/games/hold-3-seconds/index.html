@@ -170,7 +170,7 @@
   }
   .best-num i{font-size:16px;font-style:normal;color:var(--muted);font-weight:800;font-family:"Pretendard",sans-serif}
   .stat-row{
-    display:grid;grid-template-columns:repeat(3,1fr);
+    display:grid;grid-template-columns:repeat(4,1fr);
     border-top:1px dashed var(--line-2);padding-top:10px;margin-top:2px;
   }
   .stat-row>div{display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
@@ -178,20 +178,47 @@
     content:"";position:absolute;left:0;top:3px;bottom:3px;width:1px;background:var(--line);
   }
   .stat-row b{font-size:15px;font-weight:800;color:var(--ink)}
-  .stat-row span{font-size:10.5px;font-weight:700;color:var(--muted)}
+  .stat-row span{font-size:10px;font-weight:700;color:var(--muted)}
+  #statHeight{color:var(--green)}
 
   .diff-row{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
     background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:5px;
   }
   .diff-btn{
-    display:flex;flex-direction:column;align-items:center;gap:1px;
-    padding:8px 4px;border-radius:10px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    padding:9px 2px;min-height:46px;border-radius:10px;
     color:var(--muted);
     transition:transform .12s ease, background .16s ease, color .16s ease, box-shadow .16s ease;
   }
-  .diff-btn b{font-family:"Jua","Pretendard",sans-serif;font-size:16px;font-weight:400;line-height:1.15}
-  .diff-btn i{font-size:9.5px;font-style:normal;font-weight:700;opacity:.85}
+  .diff-btn b{font-family:"Jua","Pretendard",sans-serif;font-size:15px;font-weight:400;line-height:1.15}
+  .diff-btn i{font-size:8.5px;font-style:normal;font-weight:700;opacity:.85;white-space:nowrap}
+  .diff-btn[data-diff="expert"] b,.diff-btn[data-diff="master"] b{color:inherit}
+  .diff-btn.active b{color:var(--accent)}
+  .diff-btn.expert.active{box-shadow:0 2px 8px rgba(96,64,32,.16), inset 0 0 0 1.5px var(--gold)}
+  .diff-btn.expert.active b{color:#b0761a}
+  .diff-btn.master.active{box-shadow:0 2px 8px rgba(150,40,30,.2), inset 0 0 0 1.5px #b93a2b}
+  .diff-btn.master.active b{color:#b93a2b}
+
+  .theme-row{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap;row-gap:6px}
+  .theme-label{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.03em;margin-right:1px}
+  .theme-chip{
+    display:inline-flex;align-items:center;gap:4px;
+    min-height:36px;padding:5px 9px;border-radius:999px;
+    background:var(--paper-2);border:1.5px solid var(--line);
+    font-size:11px;font-weight:800;color:var(--muted);
+    transition:transform .12s ease, background .16s ease, color .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .theme-chip .sw{width:11px;height:11px;border-radius:50%;border:1px solid rgba(60,40,20,.22);flex:none}
+  .theme-chip[data-theme="meadow"] .sw{background:linear-gradient(180deg,#6fbde9 0 52%,#8fc65a 52% 100%)}
+  .theme-chip[data-theme="field"] .sw{background:linear-gradient(180deg,#8ec4ec 0 46%,#f0bf55 46% 100%)}
+  .theme-chip[data-theme="night"] .sw{background:linear-gradient(180deg,#152452 0 72%,#31486f 72% 100%)}
+  .theme-chip[data-theme="sea"] .sw{background:linear-gradient(180deg,#a6d9f5 0 48%,#3895c8 48% 100%)}
+  .theme-chip.active{
+    background:var(--card);color:var(--accent);border-color:var(--accent);
+    box-shadow:0 2px 8px rgba(96,64,32,.16), inset 0 0 0 1px var(--accent);
+  }
+  .theme-chip:active{transform:scale(.96)}
   .diff-btn.active{
     background:var(--card);
     color:var(--accent);
@@ -262,15 +289,15 @@
   .game-inner{display:flex;flex-direction:column;gap:10px;min-width:0}
 
   .game-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .pills{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+  .pills{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
   .pill{
-    display:inline-flex;align-items:baseline;gap:5px;
+    display:inline-flex;align-items:baseline;gap:4px;
     background:var(--card);border:1.5px solid var(--line);border-radius:999px;
-    padding:5px 11px;box-shadow:var(--shadow-sm);
-    font-size:11px;font-weight:800;color:var(--muted);
+    padding:4px 9px;box-shadow:var(--shadow-sm);
+    font-size:10.5px;font-weight:800;color:var(--muted);
   }
-  .pill b{font-family:"Jua","Pretendard",sans-serif;font-size:15px;font-weight:400;color:var(--ink)}
-  .game-top-btns{display:flex;gap:6px;flex:none}
+  .pill b{font-family:"Jua","Pretendard",sans-serif;font-size:14px;font-weight:400;color:var(--ink)}
+  .game-top-btns{display:flex;gap:5px;flex:none}
 
   .stage-wrap{
     position:relative;border-radius:20px;overflow:hidden;
@@ -311,15 +338,43 @@
   @keyframes pulseRing{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
 
   .toast{
-    position:absolute;top:14px;left:50%;transform:translate(-50%,-14px);
+    position:absolute;top:42%;left:50%;transform:translate(-50%,-14px);
     background:rgba(58,44,32,.9);color:#fff6e6;
-    font-family:"Jua","Pretendard",sans-serif;font-size:18px;
-    padding:8px 20px;border-radius:999px;
+    font-family:"Jua","Pretendard",sans-serif;font-size:21px;
+    padding:9px 22px;border-radius:999px;
     box-shadow:0 8px 20px rgba(0,0,0,.25);
     opacity:0;pointer-events:none;transition:opacity .3s ease, transform .3s ease;
     z-index:3;white-space:nowrap;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* height badges on the stage */
+  .hbadge{
+    position:absolute;top:8px;z-index:5;
+    display:flex;align-items:baseline;gap:3px;
+    background:rgba(255,251,242,.88);border:1.5px solid rgba(190,150,100,.42);
+    border-radius:999px;padding:4px 11px 4px 10px;
+    box-shadow:0 4px 10px rgba(60,40,20,.16), inset 0 1px 0 rgba(255,255,255,.6);
+    font-size:10.5px;font-weight:800;color:#8a6a45;letter-spacing:.02em;
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+    transition:transform .16s cubic-bezier(.2,1.6,.5,1), background .2s ease, border-color .2s ease;
+    white-space:nowrap;
+  }
+  .hbadge.left{left:10px}
+  .hbadge.right{right:10px}
+  .hbadge b{
+    font-family:"Jua","Pretendard",sans-serif;font-weight:400;font-size:17px;line-height:1;
+    color:#8a4a1e;font-variant-numeric:tabular-nums;
+  }
+  .hbadge i{font-style:normal;font-size:9.5px;font-weight:800;color:#a58a66}
+  .hbadge.right b{color:#3f8f63}
+  .hbadge.bump{transform:scale(1.14)}
+  .hbadge.record{
+    background:rgba(255,243,208,.95);border-color:rgba(226,163,60,.95);
+    box-shadow:0 4px 12px rgba(200,140,40,.35), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .hbadge.record b{color:#b0761a}
+  .hbadge .crown{font-size:12px;margin-right:-1px}
 
   .queue-bar{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -339,6 +394,7 @@
   .q-chip svg{width:17px;height:17px;display:block}
   .q-chip.current{transform:scale(1.18);box-shadow:0 0 0 2.5px var(--gold)}
   .q-chip.done{opacity:.35}
+  .q-more{font-size:11px;font-weight:800;color:var(--muted);padding:0 1px}
   .stage-hint{font-size:11px;font-weight:700;color:var(--muted);text-align:right;flex:none;max-width:52%}
 
   .controls{display:grid;grid-template-columns:.86fr .86fr .86fr 1.7fr;gap:8px}
@@ -409,6 +465,19 @@
     background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:12px;
     text-align:center;
   }
+  .score-board.four{gap:7px 8px;padding:11px 12px}
+  .score-board.four b{font-size:22px}
+  .score-board .cell-in b{color:var(--accent)}
+  .score-board .cell-best b{color:var(--ink)}
+  .score-board .cell-h b{color:var(--green)}
+  .score-board .cell-bh b{color:#b0761a}
+  .score-board .cm{display:inline;font-size:12px;font-family:"Pretendard",sans-serif;font-weight:800;margin-left:1px}
+  .record-note{
+    display:none;text-align:center;font-size:12.5px;font-weight:800;color:#b0761a;
+    background:rgba(240,184,69,.16);border:1px dashed rgba(226,163,60,.7);border-radius:12px;
+    padding:7px 10px;margin:-4px 0 12px;
+  }
+  .record-note.show{display:block}
   .score-board span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.04em}
   .score-board b{
     display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:26px;line-height:1.15;
@@ -464,18 +533,28 @@
           <div class="stat-row">
             <div><b id="statPlays">0</b><span>훈련 횟수</span></div>
             <div><b id="statAvg">0</b><span>평균 점수</span></div>
+            <div><b id="statHeight">—</b><span>최고 높이</span></div>
             <div><b id="statStars">—</b><span>최근 별점</span></div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-head"><h2>난이도</h2><span class="tiny" id="diffTag">받침대가 넓어요</span></div>
+          <div class="card-head"><h2>난이도</h2><span class="tiny" id="diffTag">기본 난이도</span></div>
           <div class="diff-row" role="group" aria-label="난이도 선택">
-            <button class="diff-btn" data-diff="easy" aria-pressed="false"><b>쉬움</b><i>받침대 넓음</i></button>
+            <button class="diff-btn" data-diff="easy" aria-pressed="false"><b>쉬움</b><i>넓음</i></button>
             <button class="diff-btn" data-diff="normal" aria-pressed="true"><b>보통</b><i>기본</i></button>
-            <button class="diff-btn" data-diff="hard" aria-pressed="false"><b>도전</b><i>좁고 미끄럼</i></button>
+            <button class="diff-btn" data-diff="hard" aria-pressed="false"><b>도전</b><i>좁음</i></button>
+            <button class="diff-btn expert" data-diff="expert" aria-pressed="false"><b>달인</b><i>정밀</i></button>
+            <button class="diff-btn master" data-diff="master" aria-pressed="false"><b>전설</b><i>극한</i></button>
           </div>
-          <p class="diff-hint" id="diffHint">한 단계에 블록 4개 · 매 단계 받침대가 조금씩 좁아져요.</p>
+          <p class="diff-hint" id="diffHint">한 단계에 4개씩 · 단계를 넘길수록 탑이 더 높아져요.</p>
+          <div class="theme-row" role="group" aria-label="배경 테마">
+            <span class="theme-label">배경</span>
+            <button class="theme-chip" data-theme="meadow"><span class="sw"></span>잔디밭</button>
+            <button class="theme-chip" data-theme="field"><span class="sw"></span>들판</button>
+            <button class="theme-chip" data-theme="night"><span class="sw"></span>밤하늘</button>
+            <button class="theme-chip" data-theme="sea"><span class="sw"></span>바다</button>
+          </div>
         </div>
 
         <div class="action-row">
@@ -521,6 +600,9 @@
 
       <div class="stage-wrap" id="stageWrap">
         <canvas id="gameCanvas" width="1000" height="900" role="img" aria-label="블록을 쌓는 놀이 화면"></canvas>
+
+        <div class="hbadge left" id="heightBadge"><span>높이</span><b id="uiHeight">0</b><i>cm</i></div>
+        <div class="hbadge right" id="bestHeightBadge"><span class="crown">👑</span><span>최고</span><b id="uiBestHeight">0</b><i>cm</i></div>
 
         <div class="ring" id="holdRing" aria-live="polite">
           <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -571,9 +653,9 @@
       <li><span class="li-num">1</span><span><b>위치 잡기</b> — 화면을 좌우로 끌거나 ◀ ▶ 버튼으로 자리를 정해요.</span></li>
       <li><span class="li-num">2</span><span><b>돌리기</b> — ↻ 버튼을 누르면 15도씩 기울어요. 평평한 면이 아래로 오게 해 보세요.</span></li>
       <li><span class="li-num">3</span><span><b>놓기</b> — 손을 떼거나 <b>놓기</b> 버튼을 누르면 떨어져요.</span></li>
-      <li><span class="li-num">4</span><span><b>3초 버티기</b> — 남은 블록을 다 쌓은 뒤 3초 동안 하나도 떨어지지 않으면 통과!</span></li>
+      <li><span class="li-num">4</span><span><b>3초 버티기</b> — 한 단계의 블록을 다 쌓은 뒤 3초 동안 하나도 떨어지지 않으면 통과! 다음 단계는 블록이 <b>하나 더</b> 많아져 한 층 더 높이 쌓게 돼요.</span></li>
     </ul>
-    <p style="font-size:12px;color:var(--muted)">버티는 동안 많이 흔들릴수록 별점이 줄어요. 차분하게 쌓아 <b>★★★</b>에 도전해 보세요.</p>
+    <p style="font-size:12px;color:var(--muted)">중간에 나오는 블록은 모두 위가 평평한 <b>네모</b>라서 어디든 쌓을 수 있고, <b>세모·반원·별</b>은 그 단계의 마지막 조각으로 나와요. 높이 쌓으면 화면(카메라)이 탑을 따라 올라가고, 왼쪽 눈금으로 <b>높이(cm)</b>를 확인해요. 버티는 동안 많이 흔들릴수록 별점이 줄어요. 차분하게 쌓아 <b>★★★</b>에 도전해 보세요.</p>
     <div class="modal-actions">
       <button class="btn-play w100" id="btnCloseHelp">알겠어요</button>
     </div>
@@ -589,10 +671,13 @@
     </div>
     <div class="stars" id="resStars"></div>
     <p id="resDesc" style="text-align:center">3초를 멋지게 버텼어요!</p>
-    <div class="score-board">
-      <div><span>이번 점수</span><b id="resScore">0</b></div>
-      <div><span>최고 점수</span><b id="resBest">0</b></div>
+    <div class="score-board four">
+      <div class="cell-in"><span>이번 점수</span><b id="resScore">0</b></div>
+      <div class="cell-best"><span>최고 점수</span><b id="resBest">0</b></div>
+      <div class="cell-h"><span>이번 높이</span><b id="resHeight">0<span class="cm">cm</span></b></div>
+      <div class="cell-bh"><span>최고 높이</span><b id="resBestHeight">0<span class="cm">cm</span></b></div>
     </div>
+    <div class="record-note" id="resRecordNote">🎉 높이 신기록이에요!</div>
     <div class="modal-actions">
       <button class="btn-play w100" id="btnResNext">다음 단계</button>
       <button class="btn-secondary" id="btnResHome">그만하고 홈으로</button>
@@ -607,7 +692,7 @@
       <div class="badge" id="quitBadge">🏁</div>
       <h2 id="quitTitle">훈련을 그만할까요?</h2>
     </div>
-    <p style="text-align:center;margin-top:4px" id="quitDesc">지금까지 모은 점수가 기록에 남아요.</p>
+    <p style="text-align:center;margin-top:4px" id="quitDesc">지금까지 모은 점수와 높이가 기록에 남아요.</p>
     <div class="modal-actions">
       <button class="btn-play w100" id="btnQuitNo">계속하기</button>
       <button class="btn-secondary" id="btnQuitYes">그만하기</button>
@@ -627,8 +712,17 @@
     hist: 'hold3_history',
     stars: 'hold3_stars',
     diff: 'hold3_difficulty',
-    sound: 'hold3_sound'
+    sound: 'hold3_sound',
+    theme: 'hold3_theme',
+    bestHeight: 'hold3_best_height'
   };
+  const THEMES = {
+    meadow: { label: '잔디밭', hint: '햇살 가득한 동화 잔디밭' },
+    field:  { label: '들판',   hint: '노을빛 황금 들판' },
+    night:  { label: '밤하늘', hint: '별이 쏟아지는 밤하늘' },
+    sea:    { label: '바다',   hint: '반짝이는 푸른 바다' }
+  };
+  const DIFF_KEYS = ['easy', 'normal', 'hard', 'expert', 'master'];
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -645,9 +739,12 @@
     .slice(-40);
   let starsLog = parseArr(store.get(K.stars, '[]')).map(x => parseNum(x, 0)).slice(-40);
   let difficulty = store.get(K.diff, 'normal');
-  if (!['easy', 'normal', 'hard'].includes(difficulty)) difficulty = 'normal';
+  if (!DIFF_KEYS.includes(difficulty)) difficulty = 'normal';
   let soundOn = store.get(K.sound, 'true') !== 'false';
   let bestDate = store.get(K.best + '_date', '');
+  let theme = store.get(K.theme, 'meadow');
+  if (!THEMES[theme]) theme = 'meadow';
+  let bestHeight = Math.max(0, parseNum(store.get(K.bestHeight, '0'), 0));
 
   /* =========================================================
      1. Sound (AudioContext guarded, silent where unsupported)
@@ -736,6 +833,14 @@
   const historySvg = $('historySvg');
   const diffHint = $('diffHint');
   const diffTag = $('diffTag');
+  const statHeight = $('statHeight');
+  const heightBadge = $('heightBadge');
+  const bestHeightBadge = $('bestHeightBadge');
+  const uiHeight = $('uiHeight');
+  const uiBestHeight = $('uiBestHeight');
+  const resHeight = $('resHeight');
+  const resBestHeight = $('resBestHeight');
+  const resRecordNote = $('resRecordNote');
   const helpModal = $('helpModal');
   const resultModal = $('resultModal');
   const quitModal = $('quitModal');
@@ -759,10 +864,16 @@
   canvas.height = DH * SS;
   const GROUND_Y = 760;      // top face of the wooden plank
   const PLANK_H = 32;
-  const AIM_Y = 112;
+  const AIM_Y = 112;         // aim height on screen (world y = camY + AIM_Y)
   const GRAV = 1750;
   const SUBSTEPS = 8;
   const RING_C = 2 * Math.PI * 52;
+  const CM_PER_PX = 0.11;    // 1 block (~90px) is about 10cm
+  const CAM_MARGIN = 300;    // world px kept free above the tower top
+  let camY = 0;              // world y shown at the top of the canvas
+  let dispHeightCm = 0;      // height shown on the badge
+  let heightRecordShown = false;
+  let runStartBestHeight = 0;
 
   const reduceMotion = (() => {
     try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
@@ -891,6 +1002,8 @@
       restitution: o.isStatic ? 0.02 : 0.05,
       friction: o.isStatic ? 0.95 : o.friction || 0.72,
       air: !!o.air,
+      sleeping: false,
+      sleepT: 0,
       squash: 0,
       seed: Math.random() * 10,
       faceY: o.faceY || 0,
@@ -957,11 +1070,20 @@
     const dx = B.x - A.x, dy = B.y - A.y;
     if (dx * bnx + dy * bny < 0) { bnx = -bnx; bny = -bny; }
     // contact points: vertices of one polygon inside the other
+    const raw = [];
+    for (let i = 0; i < B.wverts.length; i++) if (inPoly(B.wverts[i], A.wverts, 2.5)) raw.push(B.wverts[i]);
+    for (let i = 0; i < A.wverts.length; i++) if (inPoly(A.wverts[i], B.wverts, 2.5)) raw.push(A.wverts[i]);
+    // a corner seen from both polygons is the same contact — keep it once
     const contacts = [];
-    for (let i = 0; i < B.wverts.length; i++) if (inPoly(B.wverts[i], A.wverts, 2.5)) contacts.push(B.wverts[i]);
-    for (let i = 0; i < A.wverts.length; i++) if (inPoly(A.wverts[i], B.wverts, 2.5)) contacts.push(A.wverts[i]);
+    for (let i = 0; i < raw.length; i++) {
+      let dup = false;
+      for (let j = 0; j < contacts.length; j++) {
+        if (Math.abs(contacts[j].x - raw[i].x) < 3 && Math.abs(contacts[j].y - raw[i].y) < 3) { dup = true; break; }
+      }
+      if (!dup) contacts.push(raw[i]);
+    }
     if (contacts.length === 0) contacts.push({ x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 });
-    if (contacts.length > 3) contacts.length = 3;
+    if (contacts.length > 4) contacts.length = 4;
     return { nx: bnx, ny: bny, depth: bestDepth, contacts };
   }
 
@@ -985,26 +1107,40 @@
     const nx = col.nx, ny = col.ny;
     const totalInv = A.invMass + B.invMass;
     if (totalInv === 0) return;
+    // anything that gets pushed or pulled is awake again
+    if (A.sleeping) { A.sleeping = false; A.sleepT = 0; }
+    if (B.sleeping) { B.sleeping = false; B.sleepT = 0; }
 
     // remember every contact made while a block is still in its drop
     if (A.air || B.air) {
+      for (let i = 0; i < bodies.length; i++) {
+        const o = bodies[i];
+        if (!o.isStatic && o.sleeping) { o.sleeping = false; o.sleepT = 0; }
+      }
       const rvx0 = B.vx - A.vx, rvy0 = B.vy - A.vy;
       const approach = -(rvx0 * nx + rvy0 * ny);
       const c0 = col.contacts[0];
       impactQueue.push({ x: c0.x, y: c0.y, speed: approach, a: A, b: B });
     }
 
-    const slop = 0.5, corrPct = 0.72;
+    const slop = 1.1, corrPct = 0.5;
     const corr = Math.max(col.depth - slop, 0) / totalInv * corrPct;
-    A.x -= nx * corr * A.invMass;
-    A.y -= ny * corr * A.invMass;
-    B.x += nx * corr * B.invMass;
-    B.y += ny * corr * B.invMass;
+    // for nearly-horizontal contacts correct straight up/down, so a slightly tilted
+    // stack is not nudged sideways step after step
+    let cnx = nx, cny = ny;
+    if (Math.abs(ny) > 0.85) { cnx = 0; cny = ny > 0 ? 1 : -1; }
+    A.x -= cnx * corr * A.invMass;
+    A.y -= cny * corr * A.invMass;
+    B.x += cnx * corr * B.invMass;
+    B.y += cny * corr * B.invMass;
 
     const nC = col.contacts.length;
-    for (let k = 0; k < nC; k++) {
-      const c = col.contacts[k];
-      const rax = c.x - A.x, ray = c.y - A.y;
+    // a few inner passes make the two contact points share the load evenly,
+    // so a block lands flat instead of picking up a tilt
+    for (let it = 0; it < 4; it++) {
+      for (let k = 0; k < nC; k++) {
+        const c = col.contacts[k];
+        const rax = c.x - A.x, ray = c.y - A.y;
       const rbx = c.x - B.x, rby = c.y - B.y;
       const vax = A.vx - A.omega * ray, vay = A.vy + A.omega * rax;
       const vbx = B.vx - B.omega * rby, vby = B.vy + B.omega * rbx;
@@ -1047,6 +1183,7 @@
         B.vx += jtx * B.invMass; B.vy += jty * B.invMass;
         B.omega += (rbx * jty - rby * jtx) * B.invInertia;
       }
+      }
     }
   }
 
@@ -1055,7 +1192,16 @@
     for (let s = 0; s < SUBSTEPS; s++) {
       for (let i = 0; i < bodies.length; i++) {
         const b = bodies[i];
-        if (!b.isStatic) {
+        if (!b.isStatic && !b.sleeping) {
+          // settle into sleep when it has been still for a moment
+          if (!b.air && Math.abs(b.vx) < 22 && Math.abs(b.vy) < 22 && Math.abs(b.omega) < 0.16) {
+            b.sleepT = (b.sleepT || 0) + h;
+            if (b.sleepT > 0.28) { b.sleeping = true; b.vx = 0; b.vy = 0; b.omega = 0; }
+          } else if (!b.sleeping) {
+            b.sleepT = 0;
+          }
+        }
+        if (!b.isStatic && !b.sleeping) {
           b.vy += GRAV * h;
           b.vx *= 0.9985;
           b.vy *= 0.9992;
@@ -1077,6 +1223,7 @@
         for (let j = i + 1; j < bodies.length; j++) {
           const A = bodies[i], B = bodies[j];
           if (A.isStatic && B.isStatic) continue;
+          if ((A.isStatic || A.sleeping) && (B.isStatic || B.sleeping)) continue;
           const col = sat(A, B);
           if (col) resolve(A, B, col);
         }
@@ -1131,6 +1278,7 @@
     for (let i = 0; i < count; i++) {
       parts.push({
         type: 'conf',
+        screen: true,
         x: Math.random() * DW,
         y: -20 - Math.random() * 120,
         vx: (Math.random() - 0.5) * 120,
@@ -1196,8 +1344,9 @@
     }
   }
 
-  function drawParticles() {
+  function drawParticles(screenSpace) {
     for (const p of parts) {
+      if (!!p.screen !== !!screenSpace) continue;
       const k = p.life / p.max;
       const alpha = 1 - k * k;
       ctx.save();
@@ -1231,6 +1380,7 @@
       }
       ctx.restore();
     }
+    if (screenSpace) return;
     for (const f of floats) {
       const k = f.life / f.max;
       ctx.save();
@@ -1269,41 +1419,77 @@
 
 
   const DIFF = {
-    easy:   { label: '쉬움', plat: 540, shrink: 8,  min: 400, count: 3, step: 9, max: 4, fric: 0.88, mult: 1.0, hint: '받침대가 넓어 처음 하기에 좋아요 · 블록 3개부터.', tag: '받침대가 넓어요' },
-    normal: { label: '보통', plat: 440, shrink: 14, min: 300, count: 4, step: 9, max: 4, fric: 0.76, mult: 1.2, hint: '한 단계에 블록 4개 · 매 단계 받침대가 조금씩 좁아져요.', tag: '기본 난이도' },
-    hard:   { label: '도전', plat: 360, shrink: 16, min: 235, count: 4, step: 9, max: 5, fric: 0.6,  mult: 1.5, hint: '좁고 미끄러워요 · 단계가 오르면 블록이 5개가 돼요.', tag: '좁고 미끄러워요' }
+    easy:   { label: '쉬움', sub: '넓음', plat: 560, count: 4, max: 16, fric: 0.88, mult: 1.0,  specials: ['semi', 'tri'],        hint: '받침대가 가장 넓어요 · 1단계 4개, 한 단계마다 1개씩 더 높이 쌓아요.', tag: '받침대가 넓어요' },
+    normal: { label: '보통', sub: '기본', plat: 470, count: 5, max: 16, fric: 0.78, mult: 1.25, specials: ['semi', 'tri', 'star'], hint: '1단계 5개 · 한 단계마다 1개씩 더 높이 쌓아요.', tag: '기본 난이도' },
+    hard:   { label: '도전', sub: '좁음', plat: 410, count: 6, max: 16, fric: 0.70, mult: 1.6,  specials: ['tri', 'star', 'semi'], hint: '받침대가 좁고 미끄러워요 · 1단계 6개부터 시작해요.', tag: '좁고 미끄러워요' },
+    expert: { label: '달인', sub: '정밀', plat: 365, count: 6, max: 16, fric: 0.64, mult: 2.0,  specials: ['tri', 'star', 'semi'], hint: '정밀 균형 · 1단계 6개부터 시작해요.', tag: '정밀 균형에 도전' },
+    master: { label: '전설', sub: '극한', plat: 325, count: 7, max: 16, fric: 0.58, mult: 2.5,  specials: ['tri', 'star', 'semi'], hint: '가장 좁고 미끄러워요 · 1단계 7개부터 시작해요.', tag: '최후의 도전' }
   };
 
+  /* Every stage is one tower: stage 1 has `count` blocks, and each next stage
+     asks for one block more — the target height climbs stage after stage. */
   function stageSpec(st) {
     const d = DIFF[difficulty];
     return {
-      platW: Math.max(d.min, d.plat - (st - 1) * d.shrink),
-      count: Math.min(d.max, d.count + Math.floor((st - 1) / d.step)),
+      platW: d.plat,
+      count: Math.min(d.max, d.count + (st - 1)),
       fric: d.fric,
       mult: d.mult
     };
   }
 
-  function randomBlockSpec(st, conf, index, prev) {
-    if (index === 0) {
-      return { shape: 'rect', w: 148 + Math.random() * 28, h: 84 + Math.random() * 14 };
+  /* Block library — every piece is a chunky, stable wooden block.
+     Flat-top blocks (rect) come first and in the middle, so anything can be stacked on them.
+     Pointed-top blocks (tri / semi / star) only ever come LAST in a stage, so the game
+     never asks you to balance a block on a point. */
+  function rndRange(a, b) { return a + Math.random() * (b - a); }
+
+  function rectSpec(kind) {
+    if (kind === 'square') {
+      const s = Math.round(rndRange(100, 118));
+      return { shape: 'rect', w: s, h: s, kind: 'square' };
     }
-    const pool = [];
-    pool.push('rect', 'rect', 'tri', 'semi');
-    if (difficulty !== 'easy') pool.push('tri', 'star');
-    if (difficulty === 'hard') pool.push('semi', 'tri');
-    let shape = pool[(Math.random() * pool.length) | 0];
-    if (prev && prev.shape === shape && shape !== 'rect') shape = 'rect';
-    if (shape === 'star' && prev && prev.shape === 'star') shape = 'tri';
-    const shrink = Math.min(1, (st - 1) * 0.03);
-    let w, h;
-    if (shape === 'rect') { w = 145 + Math.random() * 27; h = 82 + Math.random() * 16; }
-    else if (shape === 'tri') { w = 148 + Math.random() * 30; h = 94 + Math.random() * 16; }
-    else if (shape === 'star') { w = 148 + Math.random() * 26; h = 136 + Math.random() * 18; }
-    else { w = 152 + Math.random() * 30; h = 78 + Math.random() * 16; } // semi
-    w *= (1 - shrink * 0.5);
-    h *= (1 - shrink * 0.5);
-    return { shape, w: Math.round(w), h: Math.round(h) };
+    if (kind === 'tall') {
+      const w = Math.round(rndRange(98, 114));
+      return { shape: 'rect', w, h: Math.round(w * rndRange(1.06, 1.2)), kind: 'tall' };
+    }
+    const w = Math.round(rndRange(128, 158));
+    return { shape: 'rect', w, h: Math.round(w * rndRange(0.5, 0.6)), kind: 'wide' };
+  }
+  function pickRectKind() {
+    const r = Math.random();
+    if (r < 0.3) return 'square';
+    if (r < 0.55) return 'tall';
+    return 'wide';
+  }
+  function baseRectSpec() {
+    const w = Math.round(rndRange(138, 164));
+    return { shape: 'rect', w, h: Math.round(w * rndRange(0.52, 0.64)), kind: 'base' };
+  }
+  function specialSpec(kind) {
+    if (kind === 'tri') {
+      const w = Math.round(rndRange(126, 152));
+      return { shape: 'tri', w, h: Math.round(w * rndRange(0.56, 0.72)), kind: 'tri' };
+    }
+    if (kind === 'semi') {
+      const w = Math.round(rndRange(128, 154));
+      return { shape: 'semi', w, h: Math.round(w * rndRange(0.42, 0.5)), kind: 'semi' };
+    }
+    const w = Math.round(rndRange(126, 150));
+    return { shape: 'star', w, h: Math.round(w * rndRange(0.8, 0.9)), kind: 'star' };
+  }
+
+  function randomBlockSpec(st, conf, index, prev) {
+    const n = conf.count;
+    if (index === 0) return baseRectSpec();
+    if (index === n - 1) {
+      const d = DIFF[difficulty];
+      if (Math.random() < 0.72) {
+        return specialSpec(d.specials[(Math.random() * d.specials.length) | 0]);
+      }
+      return rectSpec(pickRectKind());
+    }
+    return rectSpec(pickRectKind());
   }
 
   function buildQueue(st, conf) {
@@ -1311,34 +1497,61 @@
     let prev = null;
     for (let i = 0; i < conf.count; i++) {
       const spec = randomBlockSpec(st, conf, i, prev);
-      const color = COLORS[(prev ? prev.colorIdx + 1 + ((Math.random() * 3) | 0) : (Math.random() * COLORS.length | 0)) % COLORS.length];      const entry = { shape: spec.shape, w: spec.w, h: spec.h, color, colorIdx: COLORS.indexOf(color) };
+      const colorIdx = prev ? (prev.colorIdx + 1 + ((Math.random() * 3) | 0)) % COLORS.length : (Math.random() * COLORS.length | 0);
+      const entry = { shape: spec.shape, w: spec.w, h: spec.h, kind: spec.kind || spec.shape, color: COLORS[colorIdx], colorIdx };
       list.push(entry);
       prev = entry;
     }
     return list;
   }
 
-  function startStage(st) {
-    stage = st;
-    const conf = stageSpec(st);
-    bodies = [];
+  function addPlatform() {
+    const conf = stageSpec(1);
     const plat = makeBody({
       shape: 'rect', w: conf.platW, h: PLANK_H,
       x: DW / 2, y: GROUND_Y + PLANK_H / 2,
       isStatic: true, color: WOOD
     });
     bodies.push(plat);
+  }
+
+  function resetRun() {
+    score = 0;
+    lastStars = 0;
+    runCommitted = false;
+    heightRecordShown = false;
+    runStartBestHeight = bestHeight;
+    camY = 0;
+    dispHeightCm = 0;
+    uiHeight.textContent = '0';
+    uiBestHeight.textContent = bestHeight;
+    bestHeightBadge.classList.remove('record');
+    bodies = [];
+    parts.length = 0;
+    floats.length = 0;
+  }
+
+  /* One stage = one fresh tower on the wooden platform.
+     The last block of the stage is the special piece (세모 · 반원 · 별). */
+  function startStage(st) {
+    stage = st;
+    const conf = stageSpec(st);
+    bodies = [];
+    addPlatform();
+    camY = 0;
+    dispHeightCm = 0;
+    uiHeight.textContent = '0';
+    parts.length = 0;
+    floats.length = 0;
     queue = buildQueue(st, conf);
     aimBlock = null;
     holdT = 3;
     wobblePeak = 0;
-    parts.length = 0;
-    floats.length = 0;
     resultTimer = 0;
     pendingResult = null;
     hideRing();
     updateHUD();
-    showToast(stage + '단계');
+    showToast(stage > 1 ? stage + '단계 · ' + queue.length + '개 쌓기' : stage + '단계 · ' + queue.length + '개');
     nextAim();
   }
 
@@ -1348,7 +1561,7 @@
     const conf = stageSpec(stage);
     aimBlock = makeBody({
       shape: spec.shape, w: spec.w, h: spec.h,
-      x: DW / 2, y: AIM_Y,
+      x: DW / 2, y: camY + AIM_Y,
       color: spec.color, air: true,
       friction: conf.fric
     });
@@ -1386,10 +1599,54 @@
     updateControls();
   }
 
+  /* ---------- height & camera ---------- */
+  function towerTopY(settledOnly) {
+    let top = GROUND_Y;
+    for (const b of bodies) {
+      if (b.isStatic) continue;
+      if (settledOnly && b.air) continue;
+      for (const v of b.wverts) if (v.y < top) top = v.y;
+    }
+    return top;
+  }
+  function towerHeightCm() {
+    return Math.max(0, Math.round((GROUND_Y - towerTopY(true)) * CM_PER_PX));
+  }
+  function camTarget() {
+    if (!running) return 0;
+    if (phase === 'win' || phase === 'lose' || phase === 'idle') return camY;
+    return Math.min(0, towerTopY(true) - CAM_MARGIN);
+  }
+  let bumpTimer = 0;
+  function bumpBadge(el) {
+    el.classList.add('bump');
+    clearTimeout(bumpTimer);
+    bumpTimer = setTimeout(() => el.classList.remove('bump'), 170);
+  }
+  function syncHeight() {
+    const cm = towerHeightCm();
+    if (cm !== dispHeightCm) {
+      if (cm > dispHeightCm) bumpBadge(heightBadge);
+      dispHeightCm = cm;
+      uiHeight.textContent = cm;
+    }
+    if (cm > bestHeight) {
+      bestHeight = cm;
+      store.set(K.bestHeight, String(bestHeight));
+      uiBestHeight.textContent = bestHeight;
+      bestHeightBadge.classList.add('record');
+      if (!heightRecordShown && stage > 0) {
+        heightRecordShown = true;
+        showToast('신기록! ' + bestHeight + 'cm');
+      }
+    }
+  }
+
   function onWin() {
     if (phase === 'win' || phase === 'lose') return;
     phase = 'win';
     hideRing();
+    syncHeight();
     const conf = stageSpec(stage);
     const stars = wobblePeak < 0.30 ? 3 : wobblePeak < 0.78 ? 2 : 1;
     lastStars = stars;
@@ -1400,33 +1657,35 @@
     if (score > bestScore) {
       bestScore = score;
       store.set(K.best, String(bestScore));
-      bestDate = new Date().toISOString().slice(0, 10);
+      bestDate = localDateStr(new Date());
       store.set(K.best + '_date', bestDate);
     }
     uiScore.textContent = score;
     Sound.win();
     haptic([18, 40, 26]);
     confetti(46);
-    firework(DW * 0.3, 190);
-    setTimeout(() => firework(DW * 0.68, 150), 220);
-    setTimeout(() => firework(DW * 0.5, 120), 430);
+    firework(DW * 0.3, camY + 190);
+    setTimeout(() => firework(DW * 0.68, camY + 150), 220);
+    setTimeout(() => firework(DW * 0.5, camY + 120), 430);
     shake = reduceMotion ? 0 : 9;
     for (const b of bodies) if (!b.isStatic) b.squash = -0.06;
-    floatText(DW / 2, GroundStackTop() - 40, '+' + gained, '#c9562b');
+    floatText(DW / 2, Math.max(camY + 150, GroundStackTop() - 40), '+' + gained, '#c9562b');
     setHint('통과!');
     updateControls();
     pendingResult = 'win';
     resultTimer = 1.25;
     pendingStars = stars;
     pendingGain = gained;
+    pendingHeightCm = dispHeightCm;
   }
 
-  let pendingStars = 0, pendingGain = 0;
+  let pendingStars = 0, pendingGain = 0, pendingHeightCm = 0;
 
   function onLose() {
     if (phase === 'win' || phase === 'lose') return;
     phase = 'lose';
     hideRing();
+    syncHeight();
     Sound.lose();
     haptic([40, 60, 40]);
     shake = reduceMotion ? 0 : 7;
@@ -1434,12 +1693,13 @@
     updateControls();
     pendingResult = 'lose';
     resultTimer = 1.15;
+    pendingHeightCm = dispHeightCm;
   }
 
   function GroundStackTop() {
     let top = GROUND_Y;
     for (const b of bodies) if (!b.isStatic) top = Math.min(top, b.y - b.hh);
-    return Math.max(120, top);
+    return Math.max(camY + 120, top);
   }
 
   function commitRun() {
@@ -1471,6 +1731,8 @@
     bodies = [];
     parts.length = 0;
     floats.length = 0;
+    camY = 0;
+    dispHeightCm = 0;
     renderHome();
     window.scrollTo(0, 0);
   }
@@ -1482,6 +1744,8 @@
     uiStage.textContent = stage;
     uiScore.textContent = score;
     uiDiff.textContent = DIFF[difficulty].label;
+    uiHeight.textContent = dispHeightCm;
+    uiBestHeight.textContent = bestHeight;
   }
   function setHint(t) { stageHint.textContent = t; }
 
@@ -1506,11 +1770,18 @@
       queueItemsEl.innerHTML = '<span style="font-size:11.5px;font-weight:800;color:var(--green)">모두 쌓았어요 · 균형 확인 중</span>';
       return;
     }
-    let html = '';
-    queue.forEach((q, i) => {
+    const mk = (q, i) => {
       const cls = 'q-chip' + (i === 0 ? ' current' : '') + (i === 0 && phase !== 'aim' ? ' done' : '');
-      html += '<div class="' + cls + '" title="' + (SHAPE_NAMES[q.shape] || '') + '">' + chipSVG(q.shape, q.color) + '</div>';
-    });
+      return '<div class="' + cls + '" title="' + (SHAPE_NAMES[q.shape] || '') + '">' + chipSVG(q.shape, q.color) + '</div>';
+    };
+    const n = queue.length;
+    let html = '';
+    if (n <= 5) {
+      html = queue.map(mk).join('');
+    } else {
+      // long stage: the next three, how many more, and the finale piece
+      html = queue.slice(0, 3).map(mk).join('') + '<span class="q-more">+' + (n - 4) + '</span>' + mk(queue[n - 1], n - 1);
+    }
     queueItemsEl.innerHTML = html;
   }
 
@@ -1540,21 +1811,321 @@
     ctx.closePath();
   }
 
-  function drawBackground() {
+  /* =========================================================
+     9a. Background themes (drawn on the canvas, offline, no images needed
+     except the original stage_bg.jpg for the meadow)
+     ========================================================= */
+  function hash01(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+  function cloudBlob(x, y, s, alpha, col) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = col || '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(x, y, 74 * s, 30 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(x - 46 * s, y + 9 * s, 44 * s, 22 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 46 * s, y + 11 * s, 50 * s, 24 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(x - 8 * s, y - 18 * s, 36 * s, 26 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 22 * s, y - 12 * s, 30 * s, 22 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function hillPath(baseScreenY, amp, freq, phase, bottom) {
+    ctx.beginPath();
+    ctx.moveTo(-30, bottom);
+    for (let x = -30; x <= DW + 30; x += 36) {
+      const y = baseScreenY - Math.sin(x * freq + phase) * amp - Math.sin(x * freq * 2.3 + phase * 1.7) * amp * 0.35;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(DW + 30, bottom);
+    ctx.closePath();
+  }
+
+  function drawSunGlow(x, y, r, coreA, coreB, glow) {
+    const g = ctx.createRadialGradient(x, y, r * 0.2, x, y, r * 3.4);
+    g.addColorStop(0, glow);
+    g.addColorStop(1, 'rgba(255,240,190,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r * 3.4, 0, Math.PI * 2); ctx.fill();
+    const g2 = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+    g2.addColorStop(0, coreA);
+    g2.addColorStop(1, coreB);
+    ctx.fillStyle = g2;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function drawMeadowTheme(t) {
+    const skyY = -camY; // screen y of world y = 0
+    ctx.fillStyle = '#6fbde9';
+    ctx.fillRect(0, 0, DW, DH);
+    if (skyY > 0) {
+      const h = Math.min(DH, skyY);
+      const g = ctx.createLinearGradient(0, 0, 0, Math.max(1, skyY));
+      g.addColorStop(0, '#4a93d6');
+      g.addColorStop(0.5, '#5da8e2');
+      g.addColorStop(1, '#6fbde9');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, DW, h);
+      if (bgReady) {
+        // stretch the top strip of the painting upward so the crayon brush strokes go on
+        ctx.drawImage(bgImg, 0, 0, DW, 24, 0, 0, DW, h + 2);
+        const fade = ctx.createLinearGradient(0, 0, 0, Math.max(1, h));
+        fade.addColorStop(0, 'rgba(74,147,214,1)');
+        fade.addColorStop(0.5, 'rgba(74,147,214,.55)');
+        fade.addColorStop(1, 'rgba(74,147,214,0)');
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, 0, DW, h);
+      }
+      for (let k = 0; k < 16; k++) {
+        const wy = -230 - k * 230 - hash01(k * 3.1) * 90;
+        const sy = wy - camY;
+        if (sy < -90 || sy > DH + 90) continue;
+        const x = 70 + hash01(k * 7.7 + 2) * 860;
+        const s = 0.5 + hash01(k * 5.3 + 9) * 0.55;
+        cloudBlob(x, sy, s, 0.8, '#ffffff');
+      }
+    }
     if (bgReady) {
-      ctx.drawImage(bgImg, 0, 0, DW, DH);
-    } else {
-      const g = ctx.createLinearGradient(0, 0, 0, DH);
+      if (skyY < DH) ctx.drawImage(bgImg, 0, skyY, DW, DH);
+    } else if (skyY >= 0) {
+      const g = ctx.createLinearGradient(0, skyY, 0, skyY + DH);
       g.addColorStop(0, '#b9def6');
       g.addColorStop(0.62, '#eaf6ff');
       g.addColorStop(1, '#a8d478');
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, DW, DH);
+      ctx.fillRect(0, Math.max(0, skyY), DW, DH - Math.max(0, skyY));
     }
-    // warm vignette so the blocks pop
+  }
+
+  function drawFieldTheme(t) {
+    const horizon = 600 - camY;
+    // sky
+    const g = ctx.createLinearGradient(0, horizon - 1500, 0, horizon);
+    g.addColorStop(0, '#3f80c8');
+    g.addColorStop(0.45, '#6fb0e2');
+    g.addColorStop(0.78, '#bfe0f0');
+    g.addColorStop(0.93, '#ffe6ad');
+    g.addColorStop(1, '#ffd184');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, DW, DH);
+    // sun
+    drawSunGlow(792, 190 - camY * 0.1, 60, '#fff7d4', '#ffd978', 'rgba(255,224,140,.42)');
+    // drifting clouds
+    for (let k = 0; k < 6; k++) {
+      const sp = 7 + k * 2.2;
+      const x = ((hash01(k * 4.3 + 1) * 1300 + t * sp) % 1360) - 180;
+      const y = 70 + hash01(k * 2.9 + 5) * 230 - camY * 0.12;
+      if (y < -80 || y > DH) continue;
+      cloudBlob(x, y, 0.55 + hash01(k * 8.1) * 0.5, 0.72, '#fffaf0');
+    }
+    // rolling golden hills (world anchored)
+    hillPath(606 - camY, 44, 0.0062, 1.2, DH + 20);
+    ctx.fillStyle = '#e9c36c'; ctx.fill();
+    hillPath(628 - camY, 36, 0.0085, 4.0, DH + 20);
+    const hg = ctx.createLinearGradient(0, 620 - camY, 0, 900 - camY);
+    hg.addColorStop(0, '#eab64d');
+    hg.addColorStop(0.45, '#d99c38');
+    hg.addColorStop(1, '#b07a24');
+    ctx.fillStyle = hg; ctx.fill();
+    hillPath(650 - camY, 26, 0.011, 8.4, DH + 20);
+    const fg = ctx.createLinearGradient(0, 650 - camY, 0, 900 - camY);
+    fg.addColorStop(0, '#f3c85f');
+    fg.addColorStop(0.5, '#e0a83f');
+    fg.addColorStop(1, '#c18728');
+    ctx.fillStyle = fg; ctx.fill();
+    // wheat tufts
+    ctx.save();
+    for (let i = 0; i < 150; i++) {
+      const x = hash01(i * 1.91 + 0.3) * DW;
+      const wy = 664 + hash01(i * 2.37 + 4.1) * 232;
+      const sy = wy - camY;
+      if (sy < -20 || sy > DH + 20) continue;
+      const hh = 9 + hash01(i * 5.7) * 12;
+      ctx.globalAlpha = 0.36 + hash01(i * 3.3) * 0.25;
+      ctx.strokeStyle = (i % 3 === 0) ? '#ffe49a' : '#b9802a';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x, sy);
+      ctx.lineTo(x - 4, sy - hh);
+      ctx.moveTo(x, sy);
+      ctx.lineTo(x + 1, sy - hh * 1.15);
+      ctx.moveTo(x, sy);
+      ctx.lineTo(x + 5, sy - hh * 0.85);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawNightTheme(t) {
+    const gy = 760 - camY; // screen y of the ground line
+    const g = ctx.createLinearGradient(0, 0, 0, Math.max(1, gy));
+    g.addColorStop(0, '#0a1226');
+    g.addColorStop(0.45, '#16264a');
+    g.addColorStop(0.82, '#2a4270');
+    g.addColorStop(1, '#3c5a86');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, DW, DH);
+    // stars (slow parallax, endless upward)
+    ctx.save();
+    for (let i = 0; i < 150; i++) {
+      const bx = hash01(i * 1.37 + 0.5) * DW;
+      const by = hash01(i * 2.71 + 3.3) * 1300;
+      const sy = ((by - camY * 0.28) % 1300 + 1300) % 1300 - 150;
+      if (sy < -14 || sy > DH + 14) continue;
+      const tw = 0.55 + 0.45 * Math.sin(t * (1.1 + hash01(i) * 1.8) + i);
+      const r = 1.4 + hash01(i * 4.1) * 2.3;
+      ctx.globalAlpha = 0.3 + tw * 0.62;
+      ctx.fillStyle = (i % 9 === 0) ? '#fff1c2' : '#ffffff';
+      ctx.beginPath(); ctx.arc(bx, sy, r, 0, Math.PI * 2); ctx.fill();
+    }
+    // a few four-point sparkle stars
+    for (let k = 0; k < 12; k++) {
+      const bx = 40 + hash01(k * 9.7 + 1.1) * 920;
+      const by = hash01(k * 6.3 + 7.7) * 1200;
+      const sy = ((by - camY * 0.28) % 1200 + 1200) % 1200 - 150;
+      if (sy < -30 || sy > DH + 30) continue;
+      const tw = 0.5 + 0.5 * Math.sin(t * 1.6 + k * 1.9);
+      ctx.globalAlpha = 0.35 + tw * 0.6;
+      ctx.fillStyle = '#fff6d0';
+      star4(bx, sy, 7 + tw * 5);
+    }
+    ctx.restore();
+    // moon (kept in the sky corner)
+    drawSunGlow(806, 132, 46, '#fffbe8', '#f6e7b4', 'rgba(255,240,190,.22)');
+    ctx.save();
+    ctx.globalAlpha = 0.10; ctx.fillStyle = '#8a7a52';
+    ctx.beginPath(); ctx.arc(790, 120, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(822, 146, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(812, 108, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    // distant hills + pine silhouettes (world anchored)
+    hillPath(676 - camY, 50, 0.0058, 2.2, DH + 20);
+    ctx.fillStyle = '#16243f'; ctx.fill();
+    hillPath(712 - camY, 34, 0.008, 6.6, DH + 20);
+    ctx.fillStyle = '#1b2c4b'; ctx.fill();
+    ctx.fillStyle = '#142138';
+    for (let i = 0; i < 16; i++) {
+      const x = 20 + i * 63 + hash01(i * 3.7) * 22;
+      const baseY = 716 - camY - Math.sin(x * 0.008 + 6.6) * 34 - Math.sin(x * 0.008 * 2.3 + 6.6 * 1.7) * 12;
+      const hh = 34 + hash01(i * 5.1) * 26;
+      ctx.beginPath();
+      ctx.moveTo(x, baseY - hh);
+      ctx.lineTo(x + hh * 0.34, baseY + 4);
+      ctx.lineTo(x - hh * 0.34, baseY + 4);
+      ctx.closePath(); ctx.fill();
+    }
+    // dark ground band
+    const gg = ctx.createLinearGradient(0, 780 - camY, 0, 900 - camY);
+    gg.addColorStop(0, '#1a2c42');
+    gg.addColorStop(1, '#0e1a2b');
+    ctx.fillStyle = gg;
+    ctx.fillRect(0, 782 - camY, DW, DH - (782 - camY) + 4);
+    // fireflies
+    ctx.save();
+    for (let i = 0; i < 16; i++) {
+      const wx = hash01(i * 4.9 + 1.7) * DW;
+      const wy = 600 + hash01(i * 3.1 + 8.8) * 190;
+      const sy = wy - camY + Math.sin(t * 1.4 + i) * 10;
+      if (sy < -20 || sy > DH + 20) continue;
+      const fx = wx + Math.sin(t * 0.8 + i * 2.3) * 26;
+      const a = 0.35 + 0.4 * Math.sin(t * 2.4 + i * 1.7);
+      const gg2 = ctx.createRadialGradient(fx, sy, 0.5, fx, sy, 16);
+      gg2.addColorStop(0, 'rgba(255,236,150,' + Math.max(0, a) + ')');
+      gg2.addColorStop(1, 'rgba(255,236,150,0)');
+      ctx.fillStyle = gg2;
+      ctx.beginPath(); ctx.arc(fx, sy, 16, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawSeaTheme(t) {
+    const horizon = 566 - camY;
+    // sky
+    const g = ctx.createLinearGradient(0, horizon - 1500, 0, horizon);
+    g.addColorStop(0, '#3f8fd4');
+    g.addColorStop(0.5, '#8ac6ee');
+    g.addColorStop(0.85, '#d4effc');
+    g.addColorStop(1, '#eefaff');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, DW, DH);
+    // sun
+    drawSunGlow(790, 168 - camY * 0.1, 54, '#fffdf0', '#ffe48f', 'rgba(255,240,180,.4)');
+    // clouds drifting
+    for (let k = 0; k < 6; k++) {
+      const sp = 9 + k * 2.6;
+      const x = ((hash01(k * 5.1 + 2) * 1300 + t * sp) % 1360) - 180;
+      const y = 62 + hash01(k * 3.7 + 6) * 220 - camY * 0.12;
+      if (y < -80 || y > DH) continue;
+      cloudBlob(x, y, 0.5 + hash01(k * 7.3) * 0.5, 0.82, '#ffffff');
+    }
+    if (horizon < DH) {
+      // far island + tiny sail
+      ctx.save();
+      ctx.fillStyle = 'rgba(70,120,160,.75)';
+      ctx.beginPath();
+      ctx.moveTo(120, horizon + 2);
+      ctx.quadraticCurveTo(190, horizon - 42, 262, horizon + 2);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(60,110,150,.8)';
+      ctx.beginPath();
+      ctx.moveTo(742, horizon + 1);
+      ctx.lineTo(742, horizon - 30);
+      ctx.lineTo(764, horizon - 6);
+      ctx.closePath(); ctx.fill();
+      ctx.fillRect(700, horizon - 3, 56, 5);
+      ctx.restore();
+      // sea
+      const sg = ctx.createLinearGradient(0, horizon, 0, Math.min(DH, horizon + 360));
+      sg.addColorStop(0, '#59b6da');
+      sg.addColorStop(0.35, '#3593c6');
+      sg.addColorStop(1, '#236f9c');
+      ctx.fillStyle = sg;
+      ctx.fillRect(0, horizon, DW, DH - horizon + 2);
+      ctx.fillStyle = 'rgba(255,255,255,.6)';
+      ctx.fillRect(0, horizon - 2, DW, 3);
+      // waves
+      ctx.save();
+      ctx.lineCap = 'round';
+      for (let r = 0; r < 13; r++) {
+        const sy = horizon + 16 + r * 26;
+        if (sy > DH + 20) break;
+        ctx.beginPath();
+        for (let x = -20; x <= DW + 20; x += 22) {
+          const yy = sy + Math.sin(x * 0.016 + t * (1.2 + r * 0.08) + r * 1.7) * (3 + r * 0.55);
+          if (x === -20) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+        }
+        ctx.strokeStyle = (r % 2 === 0) ? 'rgba(255,255,255,.4)' : 'rgba(20,80,120,.24)';
+        ctx.lineWidth = (r % 2 === 0) ? 2.6 : 3.4;
+        ctx.stroke();
+      }
+      // glints
+      for (let i = 0; i < 46; i++) {
+        const sx = hash01(i * 2.7 + 0.9) * DW;
+        const sr = Math.floor(hash01(i * 3.9 + 1.4) * 12);
+        const sy = horizon + 20 + sr * 26 + Math.sin(sx * 0.016 + t * 1.3 + sr * 1.7) * (3 + sr * 0.5);
+        if (sy > DH) continue;
+        const tw = 0.5 + 0.5 * Math.sin(t * 2 + i * 1.3);
+        ctx.globalAlpha = 0.25 + tw * 0.5;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(sx, sy - 1.5, 14 + hash01(i) * 16, 3);
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawBackground(t) {
+    switch (theme) {
+      case 'field': drawFieldTheme(t); break;
+      case 'night': drawNightTheme(t); break;
+      case 'sea': drawSeaTheme(t); break;
+      default: drawMeadowTheme(t);
+    }
+    // vignette so the blocks pop
     const v = ctx.createRadialGradient(DW / 2, DH * 0.42, DH * 0.25, DW / 2, DH * 0.5, DH * 0.95);
     v.addColorStop(0, 'rgba(255,255,255,0)');
-    v.addColorStop(1, 'rgba(40,60,40,.16)');
+    v.addColorStop(1, theme === 'night' ? 'rgba(0,0,0,.30)' : 'rgba(40,60,40,.16)');
     ctx.fillStyle = v;
     ctx.fillRect(0, 0, DW, DH);
   }
@@ -2025,6 +2596,35 @@
     ctx.restore();
   }
 
+  function drawHeightRuler() {
+    // subtle 50cm height lines in the world so climbing feels real
+    const stepCm = 50;
+    const vTop = camY, vBot = camY + DH;
+    const cmMin = Math.max(stepCm, Math.floor(((GROUND_Y - vBot) * CM_PER_PX) / stepCm) * stepCm);
+    const cmMax = Math.ceil(((GROUND_Y - vTop) * CM_PER_PX) / stepCm) * stepCm;
+    const onDark = theme === 'night';
+    ctx.save();
+    ctx.lineWidth = 2.2;
+    ctx.font = '700 21px Jua, Pretendard, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    for (let cm = cmMin; cm <= cmMax; cm += stepCm) {
+      const wy = GROUND_Y - cm / CM_PER_PX;
+      if (wy > vBot - 8 || wy < vTop + 4) continue;
+      ctx.setLineDash([4, 13]);
+      ctx.strokeStyle = onDark ? 'rgba(255,255,255,.16)' : 'rgba(58,44,32,.15)';
+      ctx.beginPath(); ctx.moveTo(24, wy); ctx.lineTo(DW - 24, wy); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = onDark ? 'rgba(10,18,38,.65)' : 'rgba(255,252,244,.85)';
+      ctx.strokeText(cm + 'cm', 30, wy - 5);
+      ctx.fillStyle = onDark ? 'rgba(255,244,214,.62)' : 'rgba(86,64,40,.42)';
+      ctx.fillText(cm + 'cm', 30, wy - 5);
+      ctx.lineWidth = 2.2;
+    }
+    ctx.restore();
+  }
+
   function render(t) {
     ctx.setTransform(SS, 0, 0, SS, 0, 0);
     ctx.clearRect(0, 0, DW, DH);
@@ -2034,7 +2634,12 @@
     ctx.save();
     ctx.translate(sx, sy);
 
-    drawBackground();
+    drawBackground(t);                 // screen space, camera aware
+
+    ctx.save();
+    ctx.translate(0, -camY);           // world coordinates from here on
+
+    drawHeightRuler();
     drawPedestal();
     drawShadowUnderStack();
 
@@ -2052,12 +2657,16 @@
     }
     if (aimBlock) drawCharacter(aimBlock, t);
 
-    drawParticles();
+    drawParticles(false);              // world particles + floating text
+    ctx.restore();
+
+    drawParticles(true);               // screen-space confetti
 
     // soft bottom fade so fallen blocks leave the frame cleanly
+    const fadeCol = theme === 'night' ? 'rgba(6,10,24,.42)' : theme === 'sea' ? 'rgba(18,70,100,.32)' : theme === 'field' ? 'rgba(110,70,16,.30)' : 'rgba(56,84,38,.30)';
     const fade = ctx.createLinearGradient(0, DH - 96, 0, DH);
-    fade.addColorStop(0, 'rgba(60,90,40,0)');
-    fade.addColorStop(1, 'rgba(56,84,38,.30)');
+    fade.addColorStop(0, fadeCol.replace(/[\d.]+\)$/, '0)'));
+    fade.addColorStop(1, fadeCol);
     ctx.fillStyle = fade;
     ctx.fillRect(0, DH - 96, DW, 96);
 
@@ -2067,14 +2676,15 @@
   /* =========================================================
      10. Loop
      ========================================================= */
-  function tick(now) {
-    if (!running) return;
-    if (!lastFrame) lastFrame = now;
-    let dt = (now - lastFrame) / 1000;
-    lastFrame = now;
-    if (dt > 0.05) dt = 0.05;
-    if (dt < 0) dt = 0;
-    const t = now / 1000;
+  function stepGame(dt) {
+    // dynamic camera: follows the top of the tower upward
+    if (running) {
+      const tgt = camTarget();
+      const k = 1 - Math.exp(-dt * 6.5);
+      camY += (tgt - camY) * k;
+      if (Math.abs(tgt - camY) < 0.4) camY = tgt;
+    }
+    if (aimBlock && phase === 'aim') aimBlock.y = camY + AIM_Y;
 
     shake *= Math.pow(0.001, dt);
     if (shake < 0.2) shake = 0;
@@ -2087,6 +2697,7 @@
     // landing impacts
     if (impactQueue.length) {
       let strongest = 0;
+      let landed = false;
       for (const im of impactQueue) strongest = Math.max(strongest, im.speed);
       const first = impactQueue[0];
       for (const im of impactQueue) {
@@ -2094,6 +2705,7 @@
         for (const cand of pair) {
           if (cand && !cand.isStatic && cand.air) {
             cand.air = false;
+            landed = true;
             const sq = Math.min(0.26, im.speed / 3400);
             if (sq > cand.squash) cand.squash = sq;
           }
@@ -2106,6 +2718,7 @@
         haptic(8);
       }
       impactQueue.length = 0;
+      if (landed) syncHeight();
     }
 
     // squash recovery
@@ -2156,7 +2769,18 @@
         if (holdT <= 0) onWin();
       }
     }
+  }
 
+  function tick(now) {
+    if (!running) return;
+    if (!lastFrame) lastFrame = now;
+    let dt = (now - lastFrame) / 1000;
+    lastFrame = now;
+    if (dt > 0.05) dt = 0.05;
+    if (dt < 0) dt = 0;
+    const t = now / 1000;
+
+    stepGame(dt);
     stepParticles(dt);
 
     if (pendingResult && resultTimer > 0) {
@@ -2214,17 +2838,21 @@
     resultModal.classList.add('show');
     const badge = $('resBadge');
     const stars = $('resStars');
+    const cm = pendingHeightCm;
+    resHeight.innerHTML = cm + '<span class="cm">cm</span>';
+    resBestHeight.innerHTML = bestHeight + '<span class="cm">cm</span>';
+    resRecordNote.classList.toggle('show', kind === 'win' && bestHeight > runStartBestHeight);
     if (kind === 'win') {
       badge.textContent = '★';
       $('resTitle').textContent = stage + '단계 성공!';
-      $('resDesc').textContent = '3.0초를 버텼어요. ' + (lastStars === 3 ? '흔들림 없이 완벽했어요!' : lastStars === 2 ? '조금 흔들렸지만 통과예요!' : '아슬아슬하게 통과했어요!');
+      $('resDesc').textContent = '3.0초를 버텼어요. ' + (lastStars === 3 ? '흔들림 없이 완벽했어요!' : lastStars === 2 ? '조금 흔들렸지만 통과예요!' : '아슬아슬하게 통과했어요!') + ' 다음 단계는 블록이 하나 더 많아요!';
       stars.innerHTML = starSVG(pendingStars >= 1) + starSVG(pendingStars >= 2) + starSVG(pendingStars >= 3);
       // restart pop animations
       const svgs = stars.querySelectorAll('svg');
       for (let i = 0; i < svgs.length; i++) {
         svgs[i].style.animationDelay = (0.1 + i * 0.16) + 's';
       }
-      $('btnResNext').textContent = '다음 단계';
+      $('btnResNext').textContent = '다음 단계 · ' + stageSpec(stage + 1).count + '개 쌓기';
       $('btnResNext').dataset.action = 'next';
       animateNumber($('resScore'), score - pendingGain, score, 620);
     } else {
@@ -2248,6 +2876,9 @@
     if (parts.length !== 3) return '';
     return parts[0].slice(2) + '.' + parts[1] + '.' + parts[2];
   }
+  function localDateStr(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
 
   function renderHome() {
     bestScoreDisplay.textContent = bestScore;
@@ -2255,6 +2886,7 @@
     statPlays.textContent = history.length;
     const avg = history.length ? Math.round(history.reduce((a, b) => a + b, 0) / history.length) : 0;
     statAvg.textContent = avg;
+    statHeight.textContent = bestHeight ? bestHeight + 'cm' : '—';
     const lastStar = starsLog.length ? starsLog[starsLog.length - 1] : 0;
     statStars.textContent = lastStar ? '★'.repeat(lastStar) + '☆'.repeat(3 - lastStar) : '—';
     statStars.style.fontSize = lastStar ? '13px' : '15px';
@@ -2262,6 +2894,11 @@
     recordCountLabel.textContent = history.length + '회';
     document.querySelectorAll('.diff-btn').forEach(btn => {
       const on = btn.dataset.diff === difficulty;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.theme-chip').forEach(btn => {
+      const on = btn.dataset.theme === theme;
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
@@ -2342,14 +2979,10 @@
     Sound.unlock();
     homeScreen.classList.remove('active');
     gameScreen.classList.add('active');
-    score = 0;
-    lastStars = 0;
-    runCommitted = false;
     running = true;
     lastFrame = 0;
     pendingResult = null;
-    parts.length = 0;
-    floats.length = 0;
+    resetRun();
     startStage(1);
     window.scrollTo(0, 0);
     if (rafId) cancelAnimationFrame(rafId);
@@ -2370,6 +3003,15 @@
     });
   });
 
+  document.querySelectorAll('.theme-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      theme = THEMES[btn.dataset.theme] ? btn.dataset.theme : 'meadow';
+      store.set(K.theme, theme);
+      Sound.click();
+      renderHome();
+    });
+  });
+
   function toggleSound() {
     soundOn = !soundOn;
     store.set(K.sound, String(soundOn));
@@ -2382,7 +3024,7 @@
   $('btnHome').addEventListener('click', () => {
     Sound.click();
     $('quitDesc').textContent = score > 0
-      ? '지금까지 모은 ' + score + '점이 기록에 남아요.'
+      ? (dispHeightCm > 0 ? '지금까지 ' + dispHeightCm + 'cm 높이 · ' + score + '점이 기록에 남아요.' : '지금까지 모은 ' + score + '점이 기록에 남아요.')
       : '아직 쌓은 점수가 없어요. 기록은 남지 않아요.';
     quitModal.classList.add('show');
   });
@@ -2397,9 +3039,7 @@
     if (action === 'next') {
       startStage(stage + 1);
     } else {
-      score = 0;
-      lastStars = 0;
-      runCommitted = false;
+      resetRun();
       startStage(1);
     }
   });
@@ -2467,6 +3107,46 @@
      ========================================================= */
   renderHome();
   updateControls();
+
+  /* test / simulation hook (no UI effect) */
+  window.__H3__ = {
+    version: 2,
+    keys: K,
+    DIFF, THEMES,
+    stageSpec, buildQueue, randomBlockSpec, buildShape,
+    state() {
+      return {
+        phase, stage, score, difficulty, theme, camY: Math.round(camY * 10) / 10,
+        holdT: Math.round(holdT * 100) / 100,
+        queue: queue.map(q => ({ shape: q.shape, w: q.w, h: q.h, kind: q.kind })),
+        aim: aimBlock ? { shape: aimBlock.shape, w: aimBlock.w, h: aimBlock.h, x: Math.round(aimBlock.x), y: Math.round(aimBlock.y), angle: aimBlock.angle } : null,
+        bodies: bodies.map(b => ({ shape: b.shape, x: Math.round(b.x * 10) / 10, y: Math.round(b.y * 10) / 10, w: Math.round(b.w), h: Math.round(b.h), angle: Math.round(b.angle * 1000) / 1000, isStatic: b.isStatic, air: b.air, sleeping: !!b.sleeping })),
+        heightCm: dispHeightCm, bestHeight, bestScore, bestDate,
+        history: history.slice(), starsLog: starsLog.slice(),
+        soundOn, running
+      };
+    },
+    /* synchronous simulation: no rendering, uses the real physics and rules */
+    simInit(diffKey, themeKey) {
+      if (diffKey) difficulty = diffKey;
+      if (themeKey) theme = themeKey;
+      running = true;
+      lastFrame = 0;
+      resetRun();
+      startStage(1);
+    },
+    simPlace(x, angle) {
+      if (phase !== 'aim' || !aimBlock) return false;
+      if (angle) { aimBlock.angle = angle; updateWorld(aimBlock); }
+      aimBlock.x = clampX(x);
+      dropBlock();
+      return true;
+    },
+    simStep(dt) { stepGame(dt); },
+    simNextStage() { startStage(stage + 1); },
+    simStop() { running = false; },
+    simFlags() { return { pendingResult, resultTimer, settleT, wobblePeak }; }
+  };
 })();
 </script>
 </body>
