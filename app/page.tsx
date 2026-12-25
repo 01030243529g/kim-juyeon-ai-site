@@ -1,4 +1,7 @@
 import { allColumns } from "../lib/columns";
+import BlogPosts from "./blog-posts";
+import FAQ from "./faq";
+import faq from "../data/faq.json";
 
 const DIGITAL_LIBRARY_URL = "https://01030243529g.github.io/";
 const DIGITAL_LIBRARY_LABEL = "📚 디지털 서재 · 도서 퀴즈";
@@ -176,13 +179,35 @@ const books = [
 ];
 
 const qualifications = [
-  "생성형 AI교육 전문가", "AI콘텐츠강사", "인지훈련지도사", "인성지도사 1급", "코딩지도사 1급",
+  "생성형 AI교육 전문가", "AI콘텐츠강사", "2025 인지훈련지도사", "인성지도사 1급", "코딩지도사 1급",
   "SNS마케팅 전문가 1급", "캡컷 버디크리에이터", "금천구 중장년 퍼실리테이터", "서울형 디지털튜터 양성과정 수료",
 ];
+
+const identity = {
+  name: "김주연",
+  description: "한국AI콘텐츠연구소(한콘연) 1기 전임강사, AI 교육 강사·작가. 원고 9권을 종이책과 전자책 총 18권으로 출간했습니다.",
+  credentials: ["2025 인지훈련지도사", "캡컷 버디크리에이터", "서울형 디지털튜터 과정 수료"],
+  award: "2026 한국AI콘텐츠연구소(한콘연) 크리스마스 AI 영상 공모전 최우수상",
+};
+const site = "https://kim-juyeon-ai-site.vercel.app";
+const personId = site + "/#person";
+function structuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Person", "@id": personId, name: identity.name, url: site, image: site + "/kim-juyeon-portrait.webp", jobTitle: ["AI 교육 강사", "작가", "인지훈련강사"], description: identity.description, affiliation: {"@type":"Organization", name:"한국AI콘텐츠연구소"}, hasCredential: identity.credentials.map(name => ({"@type":"EducationalOccupationalCredential", name})), award: identity.award, sameAs:["https://blog.naver.com/aibuddy3529","https://litt.ly/juyeonk65",DIGITAL_LIBRARY_URL], knowsAbout:["생성형 AI","디지털 교육","인지훈련","AI 콘텐츠 제작","전자책 출판"] },
+      ...books.map(book => ({ "@type":"Book", "@id":site + "/#book-" + book.no, name:book.titleText, description:book.desc, author:{"@id":personId}, image:book.image.startsWith("/") ? site + book.image : book.image, url:site + "/#books", workExample:[{"@type":"Book",name:book.titleText,bookFormat:"https://schema.org/Paperback",url:book.paperUrl},{"@type":"Book",name:book.titleText,bookFormat:"https://schema.org/EBook",url:book.ebookUrl}] })),
+      ...programs.map(program => ({"@type":"Course", "@id":site + "/#course-" + program.no, name:program.title, description:program.text, provider:{"@id":personId}, url:site + "/#programs", inLanguage:"ko"})),
+      ...["AI 활용 교육","디지털 튜터","인지훈련·시니어 AI 교육"].map((name,i) => ({"@type":"Service","@id":site + "/#service-" + i,name,provider:{"@id":personId},url:site + "/#contact",areaServed:{"@type":"Country",name:"대한민국"}})),
+      {"@type":"FAQPage","@id":site + "/#faq",mainEntity:faq.map(item => ({"@type":"Question",name:item.q,acceptedAnswer:{"@type":"Answer",text:item.a + " " + item.links.map(([label,href]) => label + ": " + (href.startsWith("/") ? site + href : href)).join(" · ")}}))}
+    ]
+  };
+}
 
 export default function Home() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }} />
       <header className="site-header" aria-label="주요 메뉴">
         <a className="brand" href="#top" aria-label="AI강사 김주연 홈">
           <strong>김주연</strong>
@@ -313,7 +338,7 @@ export default function Home() {
         <div className="roles">
           <p>현재 활동</p>
           <div>
-            <span>한국AI콘텐츠연구소 전임강사</span>
+            <span>한국AI콘텐츠연구소 1기 전임강사</span>
             <span>브레인아카데미 인지훈련강사</span>
             <span>대한노인회 금천지회 시니어 강사</span>
             <span>작가</span>
@@ -368,10 +393,12 @@ export default function Home() {
         </article>)}</div><a className="column-back" href="/columns">교육 칼럼 모두 보기 →</a>
       </section>
 
+      <BlogPosts />
+
       <section className="qualifications section-pad">
         <div className="section-heading split-heading compact">
           <div><p className="section-kicker">QUALIFICATIONS</p><h2>전문 자격과<br />교육 역량</h2></div>
-          <div className="qualification-list">{qualifications.map((item) => <span key={item}>{item}</span>)}</div>
+          <div className="qualification-list">{qualifications.map((item) => <span key={item}>{item}</span>)}<span>{identity.award}</span></div>
         </div>
       </section>
 
@@ -423,6 +450,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <FAQ />
 
       <footer>
         <div className="footer-brand"><strong>김주연</strong><span>AI EDUCATOR &amp; AUTHOR</span></div>

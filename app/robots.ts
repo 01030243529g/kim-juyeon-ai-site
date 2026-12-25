@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "../lib/columns";
 
 export default function robots(): MetadataRoute.Robots {
-  const origin = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://kim-juyeon-ai-site.vercel.app");
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${origin}/sitemap.xml` };
+  return { rules: ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Google-Extended", "Yeti"].map(userAgent => ({userAgent, allow:"/"})), sitemap: siteUrl + "/sitemap.xml" };
 }

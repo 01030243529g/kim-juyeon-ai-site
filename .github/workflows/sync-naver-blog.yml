@@ -1,0 +1,39 @@
+name: Sync Naver blog RSS
+on:
+  schedule:
+    - cron: '0 0,12 * * *' # 09:00 / 21:00 KST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-naver-blog.yml'
+      - 'scripts/sync_blog.py'
+permissions:
+  contents: write
+concurrency:
+  group: sync-naver-blog
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - name: Fetch and validate RSS
+        run: python3 scripts/sync_blog.py
+      - name: Commit only changed feed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/blog-posts.json; then
+            echo "No update necessary"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/blog-posts.json
+          git commit -m "Sync latest Naver blog posts"
+          git pull --rebase origin main
+          git push origin HEAD:main
